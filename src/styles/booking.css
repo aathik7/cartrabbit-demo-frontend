@@ -1,0 +1,207 @@
+/* ================= Base ================= */
+body {
+  margin: 0;
+  font-family: Inter, Arial, sans-serif;
+  background: linear-gradient(180deg, #eef2ff 0%, #f8fafc 100%);
+  color: #111827;
+}
+
+/* ================= Page Layout ================= */
+.page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 48px 16px;
+}
+
+.container {
+  width: 100%;
+  max-width: 720px;
+}
+
+/* ================= Titles ================= */
+.page-title {
+  font-size: 30px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.subtitle {
+  text-align: center;
+  font-size: 15px;
+  color: #6b7280;
+  margin-bottom: 28px;
+}
+
+.section-title {
+  margin-bottom: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+  color: #1f2937;
+}
+
+/* ================= Cards ================= */
+.card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
+}
+
+/* ================= Form Group ================= */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+/* ================= FORCE MID SIZE INPUTS ================= */
+/* This is the critical fix */
+input[type="date"],
+input[type="text"],
+input[type="email"] {
+  width: 100%;
+  max-width: 420px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  font-size: 14px;
+  background: #ffffff;
+  margin-left: auto;
+  margin-right: auto;
+  display: block;
+  transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+input::placeholder {
+  color: #9ca3af;
+}
+
+input:focus {
+  outline: none;
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+/* ================= Slots ================= */
+.slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.slot {
+  min-width: 90px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  background: #f9fafb;
+  color: #111827;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.slot:hover:not(:disabled) {
+  background: #eef2ff;
+  border-color: #4f46e5;
+  color: #4f46e5;
+}
+
+.slot.selected {
+  background: linear-gradient(90deg, #4f46e5, #6366f1);
+  color: #ffffff;
+  border-color: #4f46e5;
+}
+
+.slot:disabled {
+  background: #f3f4f6;
+  color: #9ca3af;
+  cursor: not-allowed;
+  border-color: #e5e7eb;
+}
+
+/* ================= Buttons ================= */
+button {
+  border: none;
+  font-family: inherit;
+}
+
+button.primary {
+  width: 100%;
+  max-width: 420px;
+  padding: 14px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  background: linear-gradient(90deg, #4f46e5, #6366f1);
+  color: white;
+  cursor: pointer;
+  margin-left: auto;
+  margin-right: auto;
+  display: block;
+  transition: opacity 0.2s ease, transform 0.05s ease;
+}
+
+button.primary:hover:not(:disabled) {
+  opacity: 0.95;
+}
+
+button.primary:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ================= States ================= */
+.loading-text {
+  margin: 14px 0;
+  font-size: 14px;
+  color: #6b7280;
+  text-align: center;
+}
+
+.error {
+  background: #fee2e2;
+  color: #991b1b;
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* ================= Success ================= */
+.success {
+  text-align: center;
+}
+
+.muted {
+  margin-top: 12px;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+/* ================= Mobile ================= */
+@media (max-width: 480px) {
+  .page-title {
+    font-size: 24px;
+  }
+
+  input[type="date"],
+  input[type="text"],
+  input[type="email"],
+  button.primary {
+    max-width: 100%;
+  }
+}
