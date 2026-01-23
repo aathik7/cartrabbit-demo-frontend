@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import DatePicker from "../components/DatePicker";
 import TimeSlotList from "../components/TimeSlotList";
 import BookingForm from "../components/BookingForm";
@@ -7,6 +8,8 @@ import { fetchAvailability, createBooking } from "../api/bookingApi";
 import type { Slot } from "../api/bookingApi";
 
 export default function BookingPage() {
+    const navigate = useNavigate();
+
     const [date, setDate] = useState<string>("");
     const [slots, setSlots] = useState<Slot[]>([]);
     const [selectedSlot, setSelectedSlot] = useState<Slot | null>(null);
@@ -15,7 +18,6 @@ export default function BookingPage() {
     const [error, setError] = useState<string | null>(null);
 
     const handleDateChange = async (value: string) => {
-        console.log('value', value);
         setDate(value);
         setSelectedSlot(null);
         setConfirmed(false);
@@ -53,9 +55,7 @@ export default function BookingPage() {
         }
     };
 
-    console.log('selectedSlot', selectedSlot);
-    console.log('confirmed', confirmed);
-
+    // Auto redirect after confirmation
     useEffect(() => {
         if (!confirmed) return;
 
@@ -71,57 +71,76 @@ export default function BookingPage() {
     }, [confirmed]);
 
     return (
-    <div className="app-shell">
-        <div className="booking-wrapper">
-        <header className="booking-header">
-            <h1>Book an Appointment</h1>
-            <p>Select a date and time that works for you</p>
-        </header>
+        <div className="app-shell">
+            <div className="booking-wrapper">
 
-        {!confirmed && (
-            <div className="booking-card">
-            {/* Step 1: Date */}
-            <section className="step">
-                <h3>1. Select Date</h3>
-                <DatePicker onChange={handleDateChange} />
-            </section>
+                {/* Top right admin action */}
+                <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: 12 }}>
+                    <button
+                        className="admin-link"
+                        onClick={() => navigate("/admin/slots")}
+                    >
+                        + Add Slot
+                    </button>
+                </div>
 
-            {/* Loading / Error */}
-            {isLoading && <p className="loading-text">Loading available slots…</p>}
+                {/* Header */}
+                <header className="booking-header align-class">
+                    <h1>Book an Appointment</h1>
+                    <p>Select a date and time that works for you</p>
+                </header>
 
-            {error && <div className="error-box">{error}</div>}
+                {!confirmed && (
+                    <div className="booking-card">
 
-            {/* Step 2: Slots */}
-            {slots.length > 0 && (
-                <section className="step">
-                <h3>2. Choose a Time Slot</h3>
-                <TimeSlotList
-                    slots={slots}
-                    selectedSlot={selectedSlot}
-                    onSelect={setSelectedSlot}
-                />
-                </section>
-            )}
+                        {/* Step 1 */}
+                        <section className="step ">
+                            <h3 className="align-class">1. Select Date</h3>
+                            <DatePicker onChange={handleDateChange} />
+                        </section>
 
-            {/* Step 3: Details */}
-            <section className="step">
-                <h3>3. Your Details</h3>
-                <BookingForm
-                disabled={!selectedSlot}
-                loading={isLoading}
-                onConfirm={handleConfirm}
-                />
-            </section>
+                        {/* Loading / Error */}
+                        {isLoading && (
+                            <p className="loading-text">Loading available slots…</p>
+                        )}
+
+                        {error && (
+                            <div className="error-box">{error}</div>
+                        )}
+
+                        {/* Step 2 */}
+                        {slots.length > 0 && (
+                            <section className="step">
+                                <h3 className="align-class">2. Choose a Time Slot</h3>
+                                <TimeSlotList
+                                    slots={slots}
+                                    selectedSlot={selectedSlot}
+                                    onSelect={setSelectedSlot}
+                                />
+                            </section>
+                        )}
+
+                        {/* Step 3 */}
+                        <section className="step">
+                            <h3 className="align-class">3. Your Details</h3>
+                            <BookingForm
+                                disabled={!selectedSlot}
+                                loading={isLoading}
+                                onConfirm={handleConfirm}
+                            />
+                        </section>
+                    </div>
+                )}
+
+                {confirmed && selectedSlot && (
+                    <div className="booking-card success-card">
+                        <Confirmation date={date} slot={selectedSlot} />
+                        <p className="muted">
+                            Redirecting you back to booking page…
+                        </p>
+                    </div>
+                )}
             </div>
-        )}
-
-        {confirmed && selectedSlot && (
-            <div className="booking-card success-card">
-            <Confirmation date={date} slot={selectedSlot} />
-            <p className="muted">Redirecting you back to booking page…</p>
-            </div>
-        )}
         </div>
-    </div>
     );
 }

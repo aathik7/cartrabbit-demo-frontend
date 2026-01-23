@@ -15,7 +15,7 @@ export default function TimeSlotList({
 
     return (
         <div className="card">
-            <h3>Available Time Slots</h3>
+            <h3 className="align-class">Available Time Slots</h3>
             <div className="slots">
                 {slots.map((slot, index) => (
                     <button
