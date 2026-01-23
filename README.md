@@ -36,14 +36,18 @@ A simple admin navigation is also provided to manage availability slots.
 npm install
 npm run dev
 
-UI Notes
+---
+
+### UI Notes
 
 UI is intentionally minimal and clean (Calendly-style)
 Layout is fully responsive
 No external UI libraries used
 State handled using React hooks
 
-AI Tools Used
+---
+
+### AI Tools Used
 
 - ChatGPT was used to:
   - Assist with component structure
